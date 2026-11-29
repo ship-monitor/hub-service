@@ -18,5 +18,7 @@ func main() {
 		os.Exit(1)
 	}
 
+	logger.Info("Swag")
+
 	di.NewApp(&conf, logger).Run()
 }

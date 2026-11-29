@@ -4,6 +4,9 @@
     "asyncapi",
     "coldstat",
     "gochecknoglobals",
-    "contextcheck"
+    "contextcheck",
+    "configer",
+    "godotenv",
+    "joho"
   ]
 }

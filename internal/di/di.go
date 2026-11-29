@@ -13,6 +13,7 @@ import (
 	"github.com/ship-monitor/hub-service/internal/services/auth"
 	"github.com/ship-monitor/hub-service/internal/services/info"
 	"github.com/ship-monitor/hub-service/internal/subscriber"
+	"github.com/ship-monitor/hub-service/internal/ui"
 	"github.com/ship-monitor/hub-service/internal/workers/device"
 	"github.com/ship-monitor/hub-service/internal/workers/sensors"
 	"go.uber.org/fx"
@@ -38,9 +39,12 @@ func NewApp(config *config.Config, logger *zap.Logger) *fx.App {
 
 		fx.Provide(sensor.New),
 
+		fx.Provide(newUIServer),
+
 		fx.Invoke(func(*subscriber.S) {}),
 		fx.Invoke(func(*device.Worker) {}),
 		fx.Invoke(func(*sensors.Worker) {}),
+		fx.Invoke(func(*ui.Server) {}),
 	)
 }
 
@@ -113,4 +117,29 @@ func newConnectorController(
 }
 func newAuthService(info *info.Service) *auth.Service {
 	return auth.New(info)
+}
+
+func newUIServer(lc fx.Lifecycle) *ui.Server {
+	server := ui.New(nil)
+
+	lc.Append(fx.StartStopHook(
+		func(ctx context.Context) error {
+			err := server.Start(ctx)
+			if err != nil {
+				return fmt.Errorf("start ui server: %w", err)
+			}
+
+			return nil
+		},
+		func(ctx context.Context) error {
+			err := server.Stop(ctx)
+			if err != nil {
+				return fmt.Errorf("stop ui server: %w", err)
+			}
+
+			return nil
+		},
+	))
+
+	return server
 }
