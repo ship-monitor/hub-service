@@ -55,7 +55,7 @@ func (w *Worker) CheckTemperature(ctx context.Context) error {
 	}
 
 	if err != nil {
-		return fmt.Errorf("chek sensor temp: %w", err)
+		return fmt.Errorf("check sensor temp: %w", err)
 	}
 
 	return nil

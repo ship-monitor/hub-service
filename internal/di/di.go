@@ -44,7 +44,7 @@ func NewApp(config *config.Config, logger *zap.Logger) *fx.App {
 		fx.Invoke(func(*subscriber.S) {}),
 		fx.Invoke(func(*device.Worker) {}),
 		fx.Invoke(func(*sensors.Worker) {}),
-		fx.Invoke(func(*ui.Server) {}),
+		// fx.Invoke(func(*ui.Server) {}),
 	)
 }
 

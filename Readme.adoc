@@ -1,0 +1,14 @@
+= HUB service
+
+
+
+== Driver
+
+MAYBE we should move to DBus
+
+Creates dir `/run/coldstat/sensors/<UUID>`,
+
+Places files in it:
+* `/run/coldstat-sensor/<UUID>/battery-level`
+* `/run/coldstat-sensor/<UUID>/temperature`
+* `/run/coldstat-sensor/<UUID>/power-connected`

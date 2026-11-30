@@ -3,3 +3,5 @@ security-key
 .agents/
 .claude/
 .build/
+.devices/
+.env

@@ -7,12 +7,12 @@ import (
 	"go.uber.org/zap/zapcore"
 )
 
-func New(name string) (*zap.Logger, error) {
+func New(name string, opts ...zap.Option) (*zap.Logger, error) {
 	conf := zap.NewDevelopmentConfig()
 	conf.EncoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
 	conf.DisableStacktrace = true
 
-	logger, err := conf.Build()
+	logger, err := conf.Build(opts...)
 	if err != nil {
 		return nil, fmt.Errorf("build logger from config: %w", err)
 	}

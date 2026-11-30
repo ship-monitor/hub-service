@@ -18,6 +18,8 @@ type Config struct {
 	Mode     string
 	Software pkg.Software
 
+	DeviceDir string
+
 	SendDeclarationTimeout time.Duration
 	// SendMetricsTimeout represents timeout between sending metrics.
 	SendMetricsTimeout time.Duration
@@ -41,6 +43,7 @@ func New(software pkg.Software) Config {
 		NATS: NATS{
 			URL: configer.GetOrDefault("NATS_URL", "nats://localhost:4222"),
 		},
+		DeviceDir:               configer.GetOrDefault("DEVICE_DIR", "/run/coldstat/sensors/"),
 		SendDeclarationTimeout:  configer.GetDurationOrDefault("SEND_DECLARATION_TIMEOUT", time.Minute*2),
 		SendMetricsTimeout:      configer.GetDurationOrDefault("SEND_METRICS_TIMEOUT", time.Second*30),
 		CheckTemperatureTimeout: configer.GetDurationOrDefault("CHECK_TEMP_TIMEOUT", time.Second*20),

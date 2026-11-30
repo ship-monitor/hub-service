@@ -1,0 +1,16 @@
+{
+  "sensors": [
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d461",
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d462",
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d463",
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d464",
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d465",
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d466",
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d467",
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d468",
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d469",
+    "3dea52fe-4fa8-43cf-9ea1-d54c7b74d460"
+  ],
+  "sendTimeout": "1s",
+  "deviceDir": ".devices"
+}
