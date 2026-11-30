@@ -6,6 +6,7 @@ import (
 
 	"github.com/joho/godotenv"
 	"github.com/ship-monitor/cloud/pkg/configer"
+	"github.com/ship-monitor/hub-service/pkg"
 )
 
 type NATS struct {
@@ -13,8 +14,9 @@ type NATS struct {
 }
 
 type Config struct {
-	NATS NATS
-	Mode string
+	NATS     NATS
+	Mode     string
+	Software pkg.Software
 
 	SendDeclarationTimeout time.Duration
 	// SendMetricsTimeout represents timeout between sending metrics.
@@ -30,11 +32,12 @@ func (c *Config) IsDevelopment() bool {
 }
 
 //nolint:mnd
-func New() Config {
+func New(software pkg.Software) Config {
 	_ = godotenv.Load()
 
 	return Config{
-		Mode: configer.GetOrDefault("MODE", "DEVELOPMENT"),
+		Software: software,
+		Mode:     configer.GetOrDefault("MODE", "DEVELOPMENT"),
 		NATS: NATS{
 			URL: configer.GetOrDefault("NATS_URL", "nats://localhost:4222"),
 		},

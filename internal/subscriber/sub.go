@@ -78,7 +78,7 @@ func (s *S) HandleConnectRequest(ctx context.Context, message asyncapi.ConnectRe
 		zap.Bool("approve", approve),
 	)
 
-	err := pkg.ExecuteWitrRetry(ctx, retryCount, func(ctx context.Context) error {
+	err := pkg.ExecuteWithRetry(ctx, retryCount, func(ctx context.Context) error {
 		err := s.pub.PublishConnectResponse(ctx,
 			&asyncapi.ConnectResponseSchema{
 				Approve:   approve,
@@ -98,7 +98,7 @@ func (s *S) HandleConnectRequest(ctx context.Context, message asyncapi.ConnectRe
 		return fmt.Errorf("publish response: %w", err)
 	}
 
-	err = pkg.ExecuteWitrRetry(ctx, retryCount, func(ctx context.Context) error {
+	err = pkg.ExecuteWithRetry(ctx, retryCount, func(ctx context.Context) error {
 		err := s.firmware.PublishFirmware(ctx)
 		if err != nil {
 			return fmt.Errorf("publish firmware: %w", err)

@@ -5,7 +5,7 @@ import (
 	"errors"
 )
 
-func ExecuteWitrRetry(ctx context.Context, retryCount int, exec func(ctx context.Context) error) error {
+func ExecuteWithRetry(ctx context.Context, retryCount int, exec func(ctx context.Context) error) error {
 	var finalErr error
 
 	for range retryCount {

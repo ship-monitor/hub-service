@@ -75,11 +75,6 @@ type Firmware struct {
 	Revision     string `json:"revision"`
 }
 
-// SOFTWARE represents name and version of runnig service.
-//
-//nolint:gochecknoglobals
-var SOFTWARE = "hub-service@dev"
-
 func (s *Service) Firmware() (*asyncapi.FirmwareSchema, error) {
 	data, err := os.ReadFile(path.Join(getPrefix(s.config), "firmware.json"))
 	if err != nil {
@@ -97,6 +92,6 @@ func (s *Service) Firmware() (*asyncapi.FirmwareSchema, error) {
 		Manufacturer: firmware.Manufacturer,
 		Model:        firmware.Model,
 		Revision:     firmware.Revision,
-		Software:     SOFTWARE,
+		Software:     s.config.Software.String(),
 	}, nil
 }
