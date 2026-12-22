@@ -10,6 +10,7 @@ import (
 	"github.com/ship-monitor/hub-service/internal/services/info"
 	"github.com/ship-monitor/hub-service/internal/workers/device"
 	"github.com/ship-monitor/hub-service/internal/workers/sensors"
+	"github.com/ship-monitor/hub-service/pkg/sensor/driver"
 	"go.uber.org/fx"
 	"go.uber.org/zap"
 )
@@ -46,8 +47,9 @@ func newSensorsWorker(
 	config *config.Config,
 	pub *publisher.P,
 	repo *sensor.Repo,
+	driver *driver.Driver,
 ) (*sensors.Worker, error) {
-	w := sensors.New(logger.Named("Workers"), pub, repo, config)
+	w := sensors.New(logger.Named("Workers"), pub, repo, config, driver)
 
 	lc.Append(fx.StartStopHook(
 		func() {

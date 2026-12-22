@@ -8,7 +8,6 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/ship-monitor/cloud/pkg/connector/asyncapi"
-	"github.com/ship-monitor/hub-service/pkg/sensor/driver"
 	"go.uber.org/zap"
 )
 
@@ -62,7 +61,7 @@ func (w *Worker) CheckTemperature(ctx context.Context) error {
 }
 
 func (w *Worker) checkTemp(ctx context.Context, sensorID uuid.UUID) error {
-	sensor, err := driver.New(sensorID)
+	sensor, err := w.driver.GetDevice(sensorID)
 	if err != nil {
 		return fmt.Errorf("init driver: %w", err)
 	}

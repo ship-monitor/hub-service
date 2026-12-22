@@ -16,6 +16,7 @@ import (
 	"github.com/ship-monitor/hub-service/internal/ui"
 	"github.com/ship-monitor/hub-service/internal/workers/device"
 	"github.com/ship-monitor/hub-service/internal/workers/sensors"
+	"github.com/ship-monitor/hub-service/pkg/sensor/driver"
 	"go.uber.org/fx"
 	"go.uber.org/zap"
 )
@@ -24,6 +25,8 @@ func NewApp(config *config.Config, logger *zap.Logger) *fx.App {
 	return fx.New(
 		fx.Supply(config),
 		fx.Supply(logger),
+
+		fx.Provide(newDriver),
 
 		fx.Provide(newInfoService),
 		fx.Provide(newAuthService),
@@ -142,4 +145,12 @@ func newUIServer(lc fx.Lifecycle) *ui.Server {
 	))
 
 	return server
+}
+func newDriver(config *config.Config) (*driver.Driver, error) {
+	d, err := driver.New(driver.WithDir(config.DeviceDir))
+	if err != nil {
+		return nil, fmt.Errorf("new driver: %w", err)
+	}
+
+	return d, nil
 }

@@ -10,7 +10,6 @@ import (
 	"github.com/ship-monitor/cloud/pkg/connector/asyncapi"
 	"github.com/ship-monitor/hub-service/internal/types"
 	"github.com/ship-monitor/hub-service/pkg/metrics"
-	"github.com/ship-monitor/hub-service/pkg/sensor/driver"
 	"go.uber.org/zap"
 )
 
@@ -81,7 +80,7 @@ var sensorMetrics = []struct {
 var errReadMetrics = errors.New("read sensor metrics from driver")
 
 func (w *Worker) publishSensorMetric(ctx context.Context, sensorID uuid.UUID) error {
-	sensor, err := driver.New(sensorID)
+	sensor, err := w.driver.GetDevice(sensorID)
 	if err != nil {
 		return fmt.Errorf("init driver: %w", err)
 	}

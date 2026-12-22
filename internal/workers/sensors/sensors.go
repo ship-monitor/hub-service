@@ -3,6 +3,8 @@ package sensors
 import (
 	"context"
 
+	"github.com/ship-monitor/hub-service/pkg/sensor/driver"
+
 	"github.com/ship-monitor/cloud/pkg/connector/asyncapi"
 	"github.com/ship-monitor/hub-service/internal/config"
 	"github.com/ship-monitor/hub-service/internal/types"
@@ -24,6 +26,7 @@ type Worker struct {
 	pub    Pub
 	repo   Repo
 	config *config.Config
+	driver *driver.Driver
 	stop   chan struct{}
 }
 
@@ -32,12 +35,14 @@ func New(
 	pub Pub,
 	repo Repo,
 	config *config.Config,
+	driver *driver.Driver,
 ) *Worker {
 	return &Worker{
 		logger: logger.Named("Sensors"),
 		pub:    pub,
 		repo:   repo,
 		config: config,
+		driver: driver,
 		stop:   make(chan struct{}),
 	}
 }

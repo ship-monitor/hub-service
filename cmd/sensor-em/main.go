@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/ship-monitor/hub-service/internal/logger"
+	"github.com/ship-monitor/hub-service/pkg/sensor/driver"
 	"go.uber.org/zap"
 )
 
@@ -142,19 +143,19 @@ func emulateSensor(ctx context.Context, logger *zap.Logger, sensor SensorConf) e
 	}
 
 	err = errors.Join(
-		writeData("manufacturer", "coldstat"),
-		writeData("model", "virtual-temp-sensor"),
-		writeData("revision", "r-1-191126"),
-		writeData("software", "virt@v1.0.0"),
+		writeData(driver.DataKeyManufacturer, "coldstat"),
+		writeData(driver.DataKeyModel, "virtual-temp-sensor"),
+		writeData(driver.DataKeyRevision, "r-1-191126"),
+		writeData(driver.DataKeySoftware, "virt@v1.0.0"),
 	)
 	if err != nil {
 		return fmt.Errorf("write sensor info: %w", err)
 	}
 
 	var (
-		temperatureFile    = path.Join(deviceDir, "temperature")
-		batteryFile        = path.Join(deviceDir, "battery-level")
-		powerConnectedFile = path.Join(deviceDir, "power-connected")
+		temperatureFile    = path.Join(deviceDir, driver.MetricKeyTemperature)
+		batteryFile        = path.Join(deviceDir, driver.MetricKeyBatteryLevel)
+		powerConnectedFile = path.Join(deviceDir, driver.MetricKeyPowerConnected)
 	)
 
 	for ctx.Err() == nil {
@@ -196,6 +197,7 @@ func temperature() float64 {
 	return math.Round((base+rand.NormFloat64()*0.2)*10) / 10
 }
 
+//nolint:gosec,mnd
 func batteryLevel() uint64 {
 	if rand.Int()%2 == 0 {
 		return 80
